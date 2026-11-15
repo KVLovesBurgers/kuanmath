@@ -170,7 +170,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 <span class="lang-zh">看第二次段考加強卷</span>
 <span class="lang-en">See midterm packs</span>
 </a>
-<a class="btn btn-steel btn-sub" href="https://kuan-weekly.vercel.app/sample" target="_blank" rel="noopener">
+<a class="btn btn-steel btn-sub" href="https://kuan-weekly.vercel.app/sample?src=kuanmath-hero" target="_blank" rel="noopener">
 <span class="lang-zh">免費試做週練範例</span>
 <span class="lang-en">Try a free sample</span>
 </a>
@@ -347,7 +347,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 <li class="lang-en">20 primary seats · opened after remittance confirmation</li>
 </ul>
 <div class="btn-row">
-<a class="btn btn-steel" href="https://kuan-weekly.vercel.app/sample" target="_blank" rel="noopener">
+<a class="btn btn-steel" href="https://kuan-weekly.vercel.app/sample?src=kuanmath-weekly" target="_blank" rel="noopener">
 <span class="lang-zh">免費試做範例</span>
 <span class="lang-en">Try a free sample</span>
 </a>
@@ -368,7 +368,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 <p class="price-note lang-zh">第一週 NT$199，之後依年級每月：國小 699／國中 799／高中 999／SAT 1099／AMC 1099。年繳 NT$7,990 僅限國中。名額額滿即停止收件。</p>
 <p class="price-note lang-en">First week NT$199, then monthly by level: Elementary 699 / Junior high 799 / Senior high 999 / SAT 1099 / AMC 1099. Yearly NT$7,990 is junior high only. Enrollment closes when seats fill.</p>
 </div>
-<a class="btn btn-paper" href="https://kuan-weekly.vercel.app/sample" target="_blank" rel="noopener">
+<a class="btn btn-paper" href="https://kuan-weekly.vercel.app/sample?src=kuanmath-pricing" target="_blank" rel="noopener">
 <span class="lang-zh">先試做一份範例</span>
 <span class="lang-en">Try a sample first</span>
 </a>
@@ -408,8 +408,8 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 <p class="lang-zh">12 月 SAT 考前最後幾週怎麼用：先做一套模考找出弱點章，回對應章節補觀念與練習；考前一週做第二套模考，再看公式／Desmos 速查。</p>
 <p class="lang-en">Complete Digital SAT Math book v1.0: 21-chapter workbook, solutions book, 2 full mock tests and appendices. All original problems in English with Chinese explanations. PDF, NT$990.</p>
 <p class="lang-en">Final weeks before the December SAT: take one mock test to find weak chapters, review those chapters, then take the second mock in the last week and go over the formula / Desmos sheet.</p>
-<p class="lang-zh"><a href="https://kuan-weekly.vercel.app/sample?track=sat&amp;src=kuanmath#get">免費下載第 1 章試閱 →</a></p>
-<p class="lang-en"><a href="https://kuan-weekly.vercel.app/sample?track=sat&amp;src=kuanmath#get">Free Chapter 1 preview →</a></p>
+<p class="lang-zh"><a href="https://kuan-weekly.vercel.app/sample?track=sat&amp;src=kuanmath-sat#get">免費下載第 1 章試閱 →</a></p>
+<p class="lang-en"><a href="https://kuan-weekly.vercel.app/sample?track=sat&amp;src=kuanmath-sat#get">Free Chapter 1 preview →</a></p>
 <p class="muted lang-zh">購買方式：私訊 IG <strong>@saber_math</strong> 或 Facebook 粉專「吳寬數學」，輸入「SAT講義」。</p>
 <p class="muted lang-en">To buy: DM Instagram <strong>@saber_math</strong> or the Facebook Page 吳寬數學 with 「SAT講義」.</p>
 </div>
@@ -847,7 +847,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 <div class="footer-links">
 <a href="#weekly"><span class="lang-zh">寬數週練</span><span class="lang-en">Weekly</span></a>
 <a href="https://kuan-weekly.vercel.app/#pricing" target="_blank" rel="noopener"><span class="lang-zh">訂閱／示範</span><span class="lang-en">Subscribe / Demo</span></a>
-<a href="https://kuan-weekly.vercel.app/sample" target="_blank" rel="noopener"><span class="lang-zh">免費試做範例</span><span class="lang-en">Free sample</span></a>
+<a href="https://kuan-weekly.vercel.app/sample?src=kuanmath-footer" target="_blank" rel="noopener"><span class="lang-zh">免費試做範例</span><span class="lang-en">Free sample</span></a>
 <a href="#sat"><span class="lang-zh">SAT 講義</span><span class="lang-en">SAT notes</span></a>
 <a href="#gsat-mock"><span class="lang-zh">學測猜題卷</span><span class="lang-en">GSAT mocks</span></a>
 <a href="#exam99"><span class="lang-zh">段考加強卷</span><span class="lang-en">Midterm pack</span></a>
@@ -1002,6 +1002,19 @@ try {
 render();
 setInterval(render, 60000);
 } catch (err) {}
+})();
+</script>
+<script>
+(function () {
+var q = new URLSearchParams(location.search), add = [];
+if (/^[a-z0-9_-]{1,40}$/i.test(q.get("src") || "")) add.push(["ft", q.get("src").toLowerCase()]);
+["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (q.get(k)) add.push([k, q.get(k).slice(0, 60)]); });
+if (!add.length) return;
+document.querySelectorAll('a[href^="https://kuan-weekly.vercel.app/sample"],a[href^="https://kuan-weekly.vercel.app/diag"]').forEach(function (a) {
+var u = new URL(a.href);
+add.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
+a.href = u.toString();
+});
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
