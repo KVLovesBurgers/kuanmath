@@ -155,12 +155,12 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 <span class="lang-en exam-cd-started">116 CAP (2027/5/15) has started</span>
 </p>
 </div>
-<h1 class="display lang-zh">吳寬老師</h1>
-<h1 class="display lang-en">Kuan Wu</h1>
+<h1 class="display lang-zh hl hl-1">吳寬老師</h1>
+<h1 class="display lang-en hl hl-1">Kuan Wu</h1>
 <p class="en-name lang-zh">Kuan Wu</p>
 <p class="en-name lang-en">吳寬</p>
-<p class="lead lang-zh">把繁複觀念拆成能走的路。紮實與效率並行。</p>
-<p class="lead lang-en">Break complex ideas into a path you can walk. Depth and efficiency, together.</p>
+<p class="lead lang-zh hl hl-2">把繁複觀念拆成能走的路。紮實與效率並行。</p>
+<p class="lead lang-en hl hl-2">Break complex ideas into a path you can walk. Depth and efficiency, together.</p>
 <p class="sub lang-zh">交大應數畢業｜現任國中數學教師｜曾任菁英國際 SAT 數學老師｜梭羅國際教育 AMC 競賽數學老師｜Stanford OHS 官方授權監考官，並指導該校學生數學</p>
 <p class="sub lang-en">NYCU Applied Math graduate | Current junior-high math teacher | Former SAT Math teacher at Elite International | AMC contest math teacher at Solo International Education | Official authorized proctor for Stanford OHS; tutors its students in math</p>
 <p class="hero-note lang-zh"><strong>📝 第二次段考（約 11/25–11/26）加強卷：國一～高二，單級 NT$99／全套 NT$399</strong></p>
@@ -478,7 +478,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 </section>
 
 <section class="section" id="about">
-<div class="wrap">
+<div class="wrap" data-reveal>
 <div class="about-grid">
 <div>
 <p class="section-num">01</p>
@@ -498,7 +498,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 </section>
 
 <section class="section" id="tracks" style="padding-top:0">
-<div class="wrap">
+<div class="wrap" data-reveal>
 <div class="section-head">
 <p class="section-num">02</p>
 <h2 class="display lang-zh">教學範疇</h2>
@@ -560,7 +560,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 </section>
 
 <section class="section" id="experience" style="background:#ebe6db">
-<div class="wrap">
+<div class="wrap" data-reveal>
 <div class="section-head">
 <p class="section-num">03</p>
 <h2 class="display lang-zh">重要經歷</h2>
@@ -656,7 +656,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 </section>
 
 <section class="section" id="features">
-<div class="wrap">
+<div class="wrap" data-reveal>
 <div class="section-head">
 <p class="section-num">04</p>
 <h2 class="display lang-zh">教學特色</h2>
@@ -696,7 +696,7 @@ src: url(/fonts/km-sans-400.woff2) format('woff2');
 </section>
 
 <section class="section" id="results" style="padding-top:0">
-<div class="wrap">
+<div class="wrap" data-reveal>
 <div class="section-head">
 <p class="section-num">05</p>
 <h2 class="display lang-zh">教學成效</h2>
@@ -1014,6 +1014,25 @@ var u = new URL(a.href);
 add.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
 a.href = u.toString();
 });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener("touchstart", function () {}, { passive: true });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var vh = window.innerHeight;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("rv-in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("[data-reveal]").forEach(function (el) {
+    if (el.getBoundingClientRect().top <= vh * 0.9) return;
+    el.classList.add("rv");
+    io.observe(el);
+  });
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
