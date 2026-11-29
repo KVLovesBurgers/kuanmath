@@ -1,0 +1,24 @@
+{
+  "comment": "公開站標題已是第三次段考；下列 pending 欄位仍是 2026 第二次原文，等數學交件後一次替換 index.html 對應註解處。英文需同步。",
+  "pendingContent": true,
+  "ordinalLabel": "第三次段考",
+  "ordinalLabelEn": "Third midterm",
+  "packTitle": "第三次段考加強卷",
+  "packTitleEn": "Third-midterm booster",
+  "ctaSeePack": "看第三次段考加強卷",
+  "ctaSeePackEn": "See midterm packs",
+  "datesLabelPending": "約 11/25–11/26",
+  "datesLabelEnPending": "around 11/25–11/26",
+  "heroNotePending": "第二次段考（約 11/25–11/26）加強卷：國一～高二，單級 NT$99／全套 NT$399",
+  "heroNoteEnPending": "2nd midterm (around 11/25–11/26) practice packs: G7–G11, NT$99 per grade / NT$399 full set",
+  "packAimPending": "對準第二次段考常見單元",
+  "packAimEnPending": "A harder set for the second midterm, grades 7–11.",
+  "diagLinkPending": "免費段考弱點檢測｜第二次段考 11/25-26 →",
+  "scopesPending": {
+    "g7": { "zh": "第2章 因數倍數・分數四則・指數律（不含一元一次方程式）", "en": "Chapter 2: factors and multiples, fraction arithmetic, laws of exponents (one-variable linear equations not included)" },
+    "g8": { "zh": "根式・畢氏定理・因式分解（不含十字交乘）", "en": "Radicals, the Pythagorean theorem, factoring (cross-multiplication not included)" },
+    "g9": { "zh": "相似三角形應用・圓", "en": "Applications of similar triangles; circles" },
+    "g10": { "zh": "直線與圓・多項式除法／餘式定理", "en": "Lines and circles; polynomial division / remainder theorem" },
+    "g11": { "zh": "指數與對數函數", "en": "Exponential and logarithmic functions" }
+  }
+}
